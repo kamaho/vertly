@@ -7,10 +7,13 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sh
 import { useProperties } from '@/hooks/useProperties'
 import { useBookings } from '@/hooks/useBookings'
 import { usePropertyStore } from '@/stores/propertyStore'
+import { useAuthStore } from '@/stores/authStore'
+import { useTutorialStore } from '@/stores/tutorialStore'
 import { PropertyCard } from '@/components/property/PropertyCard'
-import { PropertyForm } from '@/components/property/PropertyForm'
+import { PropertyForm, type PropertyFormSubmitData } from '@/components/property/PropertyForm'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { EmptyState } from '@/components/layout/EmptyState'
+import { TutorialSpotlight } from '@/components/layout/TutorialSpotlight'
 import { computeDognTeller } from '@/lib/analytics-engine'
 import type { Property } from '@/types'
 
@@ -19,8 +22,18 @@ export function PropertiesPage() {
   const navigate = useNavigate()
   const { properties, channels } = useProperties()
   const { bookings } = useBookings()
-  const { addProperty } = usePropertyStore()
+  const { addProperty, addChannel } = usePropertyStore()
+  const isOnboarded = useAuthStore((s) => s.isOnboarded)
+  const forceShowPropertyTutorial = useTutorialStore((s) => s.forceShowPropertyTutorial)
+  const setForceShowPropertyTutorial = useTutorialStore((s) => s.setForceShowPropertyTutorial)
+  const showAddPropertyTutorial =
+    (isOnboarded && properties.length === 0) || forceShowPropertyTutorial
   const [showForm, setShowForm] = useState(false)
+
+  const openAddPropertyForm = () => {
+    setForceShowPropertyTutorial(false)
+    setShowForm(true)
+  }
   const user_id = properties[0]?.user_id
 
   const dognMap = useMemo(() => {
@@ -32,8 +45,17 @@ export function PropertiesPage() {
     return map
   }, [properties, bookings])
 
-  const handleSave = async (data: Partial<Property>) => {
-    await addProperty({ ...data, user_id })
+  const handleSave = async (data: PropertyFormSubmitData) => {
+    const { ical_url, ...propertyData } = data
+    const newProp = await addProperty({ ...propertyData, user_id })
+    if (newProp && ical_url?.trim()) {
+      await addChannel({
+        property_id: newProp.id,
+        source: 'airbnb',
+        ical_url: ical_url.trim(),
+        label: 'airbnb',
+      })
+    }
     setShowForm(false)
   }
 
@@ -45,10 +67,12 @@ export function PropertiesPage() {
           title={t('properties.emptyTitle')}
           subtitle={t('properties.emptySubtitle')}
           actionLabel={t('properties.addFirst')}
-          onAction={() => setShowForm(true)}
+          onAction={openAddPropertyForm}
+          showTutorial={showAddPropertyTutorial}
+          tutorialHint={t('tutorial.addPropertyButtonHint')}
         />
         <Sheet open={showForm} onOpenChange={setShowForm}>
-          <SheetContent side="bottom" className="rounded-t-2xl max-h-[85dvh] overflow-y-auto">
+          <SheetContent side="center" className="px-4">
             <SheetHeader>
               <SheetTitle>{t('properties.addProperty')}</SheetTitle>
             </SheetHeader>
@@ -61,19 +85,33 @@ export function PropertiesPage() {
     )
   }
 
+  const addPropertyButton = (
+    <Button
+      size="sm"
+      onClick={openAddPropertyForm}
+      className="app-btn-primary press-scale"
+    >
+      <Plus className="mr-1 h-4 w-4" />
+      {t('properties.addProperty')}
+    </Button>
+  )
+
   return (
     <div>
       <PageHeader
         title={t('properties.title')}
         action={
-          <Button
-            size="sm"
-            onClick={() => setShowForm(true)}
-            className="aurora-gradient text-white shadow-aurora press-scale"
-          >
-            <Plus className="mr-1 h-4 w-4" />
-            {t('properties.addProperty')}
-          </Button>
+          showAddPropertyTutorial ? (
+            <TutorialSpotlight
+              show
+              tooltipText={t('tutorial.addPropertyButtonHint')}
+              placement="below"
+            >
+              {addPropertyButton}
+            </TutorialSpotlight>
+          ) : (
+            addPropertyButton
+          )
         }
       />
 
@@ -84,13 +122,16 @@ export function PropertiesPage() {
             property={p}
             channels={channels.filter((c) => c.property_id === p.id)}
             daysUsed={dognMap.get(p.id)}
-            onClick={() => navigate(`/properties/${p.id}`)}
+            onClick={() => {
+              setForceShowPropertyTutorial(false)
+              navigate(`/properties/${p.id}`)
+            }}
           />
         ))}
       </div>
 
       <Sheet open={showForm} onOpenChange={setShowForm}>
-        <SheetContent side="bottom" className="rounded-t-2xl max-h-[85dvh] overflow-y-auto">
+        <SheetContent side="center" className="px-4">
           <SheetHeader>
             <SheetTitle>{t('properties.addProperty')}</SheetTitle>
           </SheetHeader>

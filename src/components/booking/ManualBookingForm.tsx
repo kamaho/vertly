@@ -204,7 +204,7 @@ export function ManualBookingForm({
           <Button
             type="submit"
             disabled={saving}
-            className="min-h-[44px] flex-1 aurora-gradient text-white shadow-aurora"
+            className="min-h-[44px] flex-1 app-btn-primary"
           >
             {saving ? t('common.loading') : t('common.save')}
           </Button>

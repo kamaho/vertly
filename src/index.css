@@ -44,8 +44,8 @@
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-ring: var(--sidebar-ring);
 
-    --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
-    --font-mono: 'SF Mono', 'Fira Code', ui-monospace, monospace;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'Inter', Roboto, sans-serif;
+    --font-mono: 'SF Mono', 'Menlo', ui-monospace, monospace;
 
     --color-aurora-from: #8B5CF6;
     --color-aurora-to: #D946EF;
@@ -59,38 +59,38 @@
 }
 
 :root {
-    --radius: 0.75rem;
-    --background: #FAFAFA;
-    --foreground: #18181B;
+    --radius: 0.5rem;
+    --background: #FFFFFF;
+    --foreground: #0A0A0A;
     --card: #FFFFFF;
-    --card-foreground: #18181B;
+    --card-foreground: #0A0A0A;
     --popover: #FFFFFF;
-    --popover-foreground: #18181B;
-    --primary: #09090B;
+    --popover-foreground: #0A0A0A;
+    --primary: #0A0A0A;
     --primary-foreground: #FAFAFA;
-    --secondary: #F4F4F5;
-    --secondary-foreground: #18181B;
-    --muted: #F4F4F5;
-    --muted-foreground: #71717A;
-    --accent: #F4F4F5;
-    --accent-foreground: #18181B;
+    --secondary: #F5F5F5;
+    --secondary-foreground: #0A0A0A;
+    --muted: #F5F5F5;
+    --muted-foreground: #737373;
+    --accent: #F5F5F5;
+    --accent-foreground: #0A0A0A;
     --destructive: #EF4444;
-    --border: #E4E4E7;
-    --input: #E4E4E7;
-    --ring: #8B5CF6;
-    --chart-1: #8B5CF6;
-    --chart-2: #D946EF;
+    --border: #E5E5E5;
+    --input: #E5E5E5;
+    --ring: #0A0A0A;
+    --chart-1: #0A0A0A;
+    --chart-2: #737373;
     --chart-3: #22C55E;
     --chart-4: #EAB308;
     --chart-5: #EF4444;
-    --sidebar: #FFFFFF;
-    --sidebar-foreground: #18181B;
-    --sidebar-primary: #09090B;
+    --sidebar: #FAFAFA;
+    --sidebar-foreground: #0A0A0A;
+    --sidebar-primary: #0A0A0A;
     --sidebar-primary-foreground: #FAFAFA;
-    --sidebar-accent: #F4F4F5;
-    --sidebar-accent-foreground: #18181B;
-    --sidebar-border: #E4E4E7;
-    --sidebar-ring: #8B5CF6;
+    --sidebar-accent: #F5F5F5;
+    --sidebar-accent-foreground: #0A0A0A;
+    --sidebar-border: #E5E5E5;
+    --sidebar-ring: #0A0A0A;
 }
 
 @layer base {
@@ -100,6 +100,7 @@
     body {
         @apply bg-background text-foreground font-sans antialiased;
         -webkit-tap-highlight-color: transparent;
+        font-feature-settings: "rlig" 1, "calt" 1;
     }
     html {
         -webkit-text-size-adjust: 100%;
@@ -117,17 +118,24 @@
         -webkit-text-fill-color: transparent;
         background-clip: text;
     }
+    .app-btn-primary {
+        @apply bg-primary text-primary-foreground;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+    .app-btn-primary:hover {
+        @apply bg-primary/90;
+    }
     .shadow-aurora {
-        box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
     .shadow-card {
-        box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
     }
     .shadow-card-md {
-        box-shadow: 0 4px 12px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     }
     .shadow-sheet {
-        box-shadow: 0 -4px 32px rgba(0,0,0,0.12);
+        box-shadow: 0 -2px 24px rgba(0, 0, 0, 0.06);
     }
     .safe-bottom {
         padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -148,10 +156,26 @@
     .text-label {
         @apply text-sm text-muted-foreground;
     }
+    .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
     .press-scale {
         transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .press-scale:active {
         transform: scale(0.98);
+    }
+    .tutorial-nudge {
+        animation: tutorial-nudge 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes tutorial-nudge {
+        0% { transform: scale(1); }
+        35% { transform: scale(1.15); }
+        70% { transform: scale(0.98); }
+        100% { transform: scale(1); }
     }
 }

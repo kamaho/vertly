@@ -55,8 +55,8 @@ export function Providers({ children }: ProvidersProps) {
     return (
       <div className="flex min-h-dvh items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl aurora-gradient shadow-aurora animate-pulse">
-            <span className="text-lg font-semibold text-white">V</span>
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary shadow-card-md animate-pulse">
+            <span className="text-lg font-semibold text-primary-foreground">V</span>
           </div>
           <p className="text-sm text-muted-foreground">Vertly</p>
         </div>

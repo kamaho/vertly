@@ -2,15 +2,17 @@ import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
   BarChart3,
-  Settings,
+  Calendar,
   Globe,
   User,
   Info,
   LogOut,
   ChevronRight,
   Download,
+  Sparkles,
 } from 'lucide-react'
 import { useAuthStore } from '@/stores/authStore'
+import { useTutorialStore } from '@/stores/tutorialStore'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { cn } from '@/lib/utils'
 import { useState } from 'react'
@@ -59,6 +61,9 @@ export function SettingsPage() {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const { profile, signOut } = useAuthStore()
+  const setForceShowPropertyTutorial = useTutorialStore((s) => s.setForceShowPropertyTutorial)
+  const setForceShowCalendarTutorial = useTutorialStore((s) => s.setForceShowCalendarTutorial)
+  const setCalendarTutorialDismissed = useTutorialStore((s) => s.setCalendarTutorialDismissed)
   const [showInstallHint, setShowInstallHint] = useState(false)
 
   const handleLanguageToggle = () => {
@@ -90,8 +95,8 @@ export function SettingsPage() {
       {/* Profile Section */}
       <div className="mx-4 mb-4 rounded-xl bg-white p-4 shadow-card">
         <div className="flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full aurora-gradient">
-            <span className="text-lg font-semibold text-white">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary">
+            <span className="text-lg font-semibold text-primary-foreground">
               {profile?.full_name?.charAt(0)?.toUpperCase() || 'P'}
             </span>
           </div>
@@ -111,7 +116,7 @@ export function SettingsPage() {
       {/* Menu */}
       <div className="mx-4 rounded-xl bg-white shadow-card overflow-hidden">
         <MenuItem
-          icon={<BarChart3 className="h-4 w-4 text-violet-500" />}
+          icon={<BarChart3 className="h-4 w-4 text-foreground" />}
           label={t('settings.analytics')}
           onClick={() => navigate('/more/analytics')}
         />
@@ -140,6 +145,27 @@ export function SettingsPage() {
           label={t('settings.about')}
           subtitle="v1.0.0"
           onClick={() => {}}
+        />
+        <div className="mx-4 border-t border-gray-100" />
+        <MenuItem
+          icon={<Sparkles className="h-4 w-4 text-foreground" />}
+          label={t('settings.showTutorialAgain')}
+          subtitle={t('tutorial.addPropertyHint')}
+          onClick={() => {
+            setForceShowPropertyTutorial(true)
+            navigate('/')
+          }}
+        />
+        <div className="mx-4 border-t border-gray-100" />
+        <MenuItem
+          icon={<Calendar className="h-4 w-4 text-foreground" />}
+          label={t('settings.showCalendarTutorialAgain')}
+          subtitle={t('tutorial.calendarHint')}
+          onClick={() => {
+            setCalendarTutorialDismissed(false)
+            setForceShowCalendarTutorial(true)
+            navigate('/')
+          }}
         />
       </div>
 

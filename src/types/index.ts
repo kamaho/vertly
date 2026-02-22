@@ -35,6 +35,12 @@ export interface Property {
   sort_order: number
   rental_day_limit: number
   rental_day_limit_type: RentalLimitType
+  /** IANA timezone e.g. Europe/Oslo */
+  timezone?: string | null
+  /** Block this many days before each booking (buffer) */
+  block_days_before_booking?: number | null
+  /** Block this many days after each booking (buffer) */
+  block_days_after_booking?: number | null
   created_at: string
   updated_at: string
 }

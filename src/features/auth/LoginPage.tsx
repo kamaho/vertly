@@ -48,7 +48,7 @@ export function LoginPage() {
     <div className="flex min-h-dvh flex-col items-center justify-center px-6">
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl aurora-gradient shadow-aurora">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary shadow-card-md">
             <span className="text-2xl font-semibold text-white">V</span>
           </div>
           <h1 className="text-2xl font-semibold tracking-tight text-gray-900">
@@ -60,8 +60,8 @@ export function LoginPage() {
         </div>
 
         {magicLinkSent ? (
-          <div className="rounded-xl bg-violet-50 p-4 text-center">
-            <Mail className="mx-auto mb-2 h-8 w-8 text-violet-500" />
+          <div className="rounded-xl bg-gray-100 p-4 text-center">
+            <Mail className="mx-auto mb-2 h-8 w-8 text-foreground" />
             <p className="text-sm font-medium text-gray-800">
               {t('auth.magicLinkSent')}
             </p>
@@ -100,7 +100,7 @@ export function LoginPage() {
             <Button
               type="submit"
               disabled={isLoading}
-              className="w-full aurora-gradient text-white shadow-aurora press-scale"
+              className="w-full app-btn-primary press-scale"
             >
               {t('auth.login')}
               <ArrowRight className="ml-2 h-4 w-4" />

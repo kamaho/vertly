@@ -39,7 +39,7 @@ export class ErrorBoundary extends Component<Props, State> {
           </p>
           <button
             onClick={() => window.location.reload()}
-            className="mt-6 flex items-center gap-2 rounded-xl aurora-gradient px-6 py-3 text-sm font-medium text-white shadow-aurora"
+            className="mt-6 flex items-center gap-2 rounded-xl app-btn-primary px-6 py-3 text-sm font-medium"
           >
             <RefreshCw className="h-4 w-4" />
             Prøv igjen

@@ -64,7 +64,7 @@ export function AnalyticsPage() {
               className={cn(
                 'flex-shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition-all',
                 preset === p.key
-                  ? 'aurora-gradient text-white shadow-aurora'
+                  ? 'app-btn-primary'
                   : 'bg-gray-100 text-gray-600'
               )}
             >

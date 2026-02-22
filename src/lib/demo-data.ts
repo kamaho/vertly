@@ -1,5 +1,6 @@
 import type { Property, Channel, Booking, Profile } from '@/types'
 import { subDays, addDays, format } from 'date-fns'
+import { getDemoPhotoUrl } from '@/lib/demo-images'
 
 const now = new Date()
 const today = format(now, 'yyyy-MM-dd')
@@ -28,7 +29,7 @@ export const DEMO_PROPERTIES: Property[] = [
     bathrooms: 1,
     max_guests: 4,
     property_type: 'apartment',
-    photo_url: null,
+    photo_url: getDemoPhotoUrl('prop-1'),
     notes: null,
     wifi_name: 'Sentrum-WiFi',
     wifi_password: 'gjest2025',
@@ -52,7 +53,7 @@ export const DEMO_PROPERTIES: Property[] = [
     bathrooms: 2,
     max_guests: 8,
     property_type: 'cabin',
-    photo_url: null,
+    photo_url: getDemoPhotoUrl('prop-2'),
     notes: null,
     wifi_name: 'Hytta-Net',
     wifi_password: 'fjell2025',
@@ -76,7 +77,7 @@ export const DEMO_PROPERTIES: Property[] = [
     bathrooms: 1,
     max_guests: 6,
     property_type: 'house',
-    photo_url: null,
+    photo_url: getDemoPhotoUrl('prop-3'),
     notes: null,
     wifi_name: null,
     wifi_password: null,

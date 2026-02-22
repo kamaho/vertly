@@ -10,7 +10,7 @@ import { Label } from '@/components/ui/label'
 import { usePropertyStore } from '@/stores/propertyStore'
 import { usePropertyChannels } from '@/hooks/useProperties'
 import { useSync } from '@/hooks/useSync'
-import { PropertyForm } from '@/components/property/PropertyForm'
+import { PropertyForm, type PropertyFormSubmitData } from '@/components/property/PropertyForm'
 import { ChannelList } from '@/components/property/ChannelList'
 import type { Property, ChannelSource } from '@/types'
 
@@ -30,13 +30,21 @@ export function PropertyDetailPage() {
   const [channelSource, setChannelSource] = useState<ChannelSource>('airbnb')
 
   const handleSave = useCallback(
-    async (data: Partial<Property>) => {
-      if (id) {
-        await updateProperty(id, data)
-        setShowEdit(false)
+    async (data: PropertyFormSubmitData) => {
+      if (!id) return
+      const { ical_url, ...propertyData } = data
+      await updateProperty(id, propertyData)
+      if (ical_url?.trim()) {
+        await addChannel({
+          property_id: id,
+          source: channelSource,
+          ical_url: ical_url.trim(),
+          label: channelSource,
+        })
       }
+      setShowEdit(false)
     },
-    [id, updateProperty]
+    [id, updateProperty, addChannel, channelSource]
   )
 
   const handleDelete = useCallback(async () => {
@@ -161,7 +169,7 @@ export function PropertyDetailPage() {
 
       {/* Edit Property Sheet */}
       <Sheet open={showEdit} onOpenChange={setShowEdit}>
-        <SheetContent side="bottom" className="rounded-t-2xl max-h-[85dvh] overflow-y-auto">
+        <SheetContent side="center" className="px-4">
           <SheetHeader>
             <SheetTitle>{t('common.edit')}</SheetTitle>
           </SheetHeader>
@@ -177,7 +185,7 @@ export function PropertyDetailPage() {
 
       {/* Add Channel Sheet */}
       <Sheet open={showAddChannel} onOpenChange={setShowAddChannel}>
-        <SheetContent side="bottom" className="rounded-t-2xl">
+        <SheetContent side="center" className="px-4 max-h-[85dvh] overflow-y-auto">
           <SheetHeader>
             <SheetTitle>{t('properties.addChannel')}</SheetTitle>
           </SheetHeader>
@@ -222,7 +230,7 @@ export function PropertyDetailPage() {
               <Button
                 onClick={handleAddChannel}
                 disabled={!channelUrl.trim()}
-                className="flex-1 aurora-gradient text-white shadow-aurora press-scale"
+                className="flex-1 app-btn-primary press-scale"
               >
                 {t('common.add')}
               </Button>

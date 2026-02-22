@@ -28,7 +28,7 @@ const limitTypeLabel: Record<string, string> = {
 function getBarColor(pct: number) {
   if (pct >= 90) return 'bg-red-500'
   if (pct >= 75) return 'bg-amber-500'
-  return 'aurora-gradient'
+  return 'bg-primary'
 }
 
 function getTextColor(pct: number) {

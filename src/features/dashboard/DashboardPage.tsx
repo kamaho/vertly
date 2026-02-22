@@ -83,7 +83,7 @@ export function DashboardPage() {
       <div className="px-4 pb-6">
         {/* Greeting */}
         <div className="relative mt-4 overflow-hidden rounded-2xl bg-white p-5 shadow-card">
-          <div className="absolute left-0 top-0 bottom-0 w-1 aurora-gradient" />
+          <div className="absolute left-0 top-0 bottom-0 w-1 bg-primary" />
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-xl font-semibold tracking-tight text-gray-900">
@@ -99,7 +99,7 @@ export function DashboardPage() {
               <RefreshCw
                 className={cn(
                   'h-5 w-5 text-gray-400',
-                  isSyncing && 'animate-spin text-violet-500'
+                  isSyncing && 'animate-spin text-foreground'
                 )}
               />
             </button>
@@ -200,7 +200,7 @@ export function DashboardPage() {
               </h2>
               <button
                 onClick={() => navigate('/more/analytics')}
-                className="text-xs font-medium text-violet-500"
+                className="text-xs font-medium text-foreground"
               >
                 {t('dashboard.seeAll')} →
               </button>
@@ -220,7 +220,7 @@ export function DashboardPage() {
                       className={cn(
                         'h-full rounded-full transition-all',
                         d.percentage < 75
-                          ? 'aurora-gradient'
+                          ? 'bg-primary'
                           : d.percentage < 90
                             ? 'bg-amber-400'
                             : 'bg-red-500'

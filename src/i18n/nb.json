@@ -55,8 +55,10 @@
     "continue": "Fortsett",
     "termsNotice": "Ved å registrere deg godtar du våre vilkår og personvernerklæring.",
     "howManyUnits": "Hvor mange enheter leier du ut?",
-    "howManyUnitsSub": "Dette bestemmer hvilken plan som passer deg. Du kan endre senere.",
+    "howManyUnitsSub": "Valgfritt — du kan endre senere. Betaling setter du opp når du er klar.",
     "units": "enheter",
+    "unitsOptional": "Valgfritt — du kan hoppe over",
+    "paymentLater": "Betaling setter du opp senere.",
     "popular": "Populær",
     "decideLayer": "Usikker? Velg senere →",
     "tierStarter": "Starter",
@@ -69,7 +71,7 @@
     "contactUs": "Ta kontakt",
     "customPricing": "Skreddersydd",
     "featureCalendar": "Kalender",
-    "featureIcal": "iCal-synk",
+    "featureIcal": "Kalendersynk",
     "featureAnalytics": "Analyse",
     "featureEverythingStarter": "Alt i Starter",
     "featurePriority": "Prioritert støtte",
@@ -85,9 +87,14 @@
     "yourPlan": "Din plan",
     "nextSteps": "Neste steg",
     "nextStep1": "Legg til din første eiendom",
-    "nextStep2": "Koble til Airbnb eller Booking.com",
+    "nextStep2": "Synkroniser med din Airbnb, Booking.com-kalender",
     "nextStep3": "Se alle bookinger i kalenderen",
     "goToDashboard": "Gå til dashbordet"
+  },
+  "tutorial": {
+    "addPropertyHint": "Gå hit for å legge til din første eiendom",
+    "addPropertyButtonHint": "Klikk her for å legge til eiendom",
+    "calendarHint": "Gå til kalenderen for å se og administrere bookinger"
   },
   "onboarding": {
     "step1Title": "Hva heter du?",
@@ -95,7 +102,7 @@
     "step2Title": "Legg til din første eiendom",
     "step2Subtitle": "Start med én — du kan legge til flere senere",
     "step3Title": "Koble til Airbnb / Booking",
-    "step3Subtitle": "Lim inn iCal-lenken for å synkronisere bookinger",
+    "step3Subtitle": "Lim inn kalenderlenken for å synkronisere bookinger",
     "companyOptional": "Bedriftsnavn (valgfritt)",
     "skipForNow": "Hopp over for nå"
   },
@@ -165,7 +172,16 @@
     "fritidsbolig": "Fritidsbolig (ingen grense)",
     "custom": "Egendefinert",
     "active": "Aktiv",
-    "inactive": "Inaktiv"
+    "inactive": "Inaktiv",
+    "timezone": "Tidssone",
+    "blockDaysBefore": "Blokker dager før booking",
+    "blockDaysAfter": "Blokker dager etter booking",
+    "uploadImages": "Last opp bilder",
+    "dragDropImages": "Dra bilder hit eller klikk for å velge",
+    "connectCalendar": "Koble kalender (iCal)",
+    "connectCalendarHint": "Lim inn kalender-URL fra Airbnb, Booking.com eller annen tjeneste for å synkronisere bookinger.",
+    "addIcalLink": "Kalender fra Airbnb/Booking.com (valgfritt)",
+    "icalLinkPlaceholder": "Lim inn kalender-URL fra tjenesten"
   },
   "channels": {
     "airbnb": "Airbnb",
@@ -173,7 +189,7 @@
     "vrbo": "VRBO",
     "manual": "Manuell",
     "other": "Annet",
-    "icalUrl": "iCal-URL",
+    "icalUrl": "Kalender-URL",
     "icalPlaceholder": "https://www.airbnb.com/calendar/ical/...",
     "source": "Kilde",
     "lastSynced": "Sist synkronisert",
@@ -199,6 +215,7 @@
     "completed": "Fullført",
     "blocked": "Blokkert",
     "manual": "Manuell booking",
+    "numGuests": "Antall gjester",
     "selectProperty": "Velg eiendom",
     "dates": "Datoer"
   },
@@ -239,6 +256,8 @@
     "profile": "Profil",
     "about": "Om Vertly",
     "version": "Versjon",
-    "installApp": "Legg til på hjemskjerm"
+    "installApp": "Legg til på hjemskjerm",
+    "showTutorialAgain": "Vis opplæring på nytt",
+    "showCalendarTutorialAgain": "Vis kalender-opplæring på nytt"
   }
 }

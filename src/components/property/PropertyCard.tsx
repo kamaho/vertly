@@ -102,7 +102,7 @@ export function PropertyCard({
                       ? 'bg-[var(--color-error)]'
                       : limitPct >= 70
                         ? 'bg-[var(--color-warning)]'
-                        : 'aurora-gradient'
+                        : 'bg-primary'
                   )}
                   style={{ width: `${limitPct}%` }}
                 />

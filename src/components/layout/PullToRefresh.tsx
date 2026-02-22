@@ -62,7 +62,7 @@ export function PullToRefresh({ onRefresh, children }: PullToRefreshProps) {
       >
         <RefreshCw
           className={cn(
-            'h-5 w-5 text-violet-500 transition-transform',
+            'h-5 w-5 text-foreground transition-transform',
             refreshing && 'animate-spin'
           )}
           style={{

@@ -49,7 +49,7 @@ export function BookingBar({
       onClick={onClick}
       className={cn(
         'absolute top-1 z-10 flex h-7 cursor-pointer items-center rounded-md px-2 transition-shadow hover:shadow-md',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-1',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1',
         booking.is_conflict && 'animate-pulse ring-2 ring-red-500',
         isCancelled && 'opacity-60'
       )}

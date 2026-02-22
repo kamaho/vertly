@@ -49,9 +49,9 @@ export function RevenueChart({ data }: RevenueChartProps) {
         <ResponsiveContainer width="100%" height={220}>
           <AreaChart data={data} margin={{ top: 4, right: 4, bottom: 4, left: 4 }}>
             <defs>
-              <linearGradient id="auroraAreaFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#8B5CF6" stopOpacity={0.2} />
-                <stop offset="100%" stopColor="#D946EF" stopOpacity={0.02} />
+              <linearGradient id="revenueAreaFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#0A0A0A" stopOpacity={0.12} />
+                <stop offset="100%" stopColor="#0A0A0A" stopOpacity={0.02} />
               </linearGradient>
             </defs>
             <CartesianGrid vertical={false} strokeDasharray="3 3" stroke="#E4E4E7" />
@@ -74,11 +74,11 @@ export function RevenueChart({ data }: RevenueChartProps) {
             <Area
               type="monotone"
               dataKey="revenue"
-              stroke="#8B5CF6"
+              stroke="#0A0A0A"
               strokeWidth={2}
-              fill="url(#auroraAreaFill)"
+              fill="url(#revenueAreaFill)"
               dot={false}
-              activeDot={{ r: 4, fill: '#8B5CF6', strokeWidth: 0 }}
+              activeDot={{ r: 4, fill: '#0A0A0A', strokeWidth: 0 }}
             />
           </AreaChart>
         </ResponsiveContainer>

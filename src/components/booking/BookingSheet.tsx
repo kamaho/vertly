@@ -68,7 +68,7 @@ export function BookingSheet({
 
   return (
     <Sheet open={open} onOpenChange={(v) => !v && onClose()}>
-      <SheetContent side="bottom" className="rounded-t-2xl shadow-sheet safe-bottom">
+      <SheetContent side="center" className="px-4 shadow-sheet max-h-[85dvh] overflow-y-auto">
         <SheetHeader>
           <SheetTitle>{t('booking.details')}</SheetTitle>
           {property && (
@@ -104,6 +104,12 @@ export function BookingSheet({
             {booking.nightly_rate != null && (
               <DetailRow label={t('booking.nightlyRate')}>
                 {booking.nightly_rate.toLocaleString('nb-NO')} {t('common.kr')}
+              </DetailRow>
+            )}
+
+            {booking.num_guests != null && booking.num_guests > 0 && (
+              <DetailRow label={t('booking.numGuests')}>
+                {booking.num_guests}
               </DetailRow>
             )}
 

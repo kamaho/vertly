@@ -80,7 +80,7 @@ export const usePropertyStore = create<PropertyState>((set, get) => ({
         bathrooms: property.bathrooms ?? 1,
         max_guests: property.max_guests ?? 2,
         property_type: property.property_type || 'apartment',
-        photo_url: null,
+        photo_url: property.photo_url ?? null,
         notes: null,
         wifi_name: null,
         wifi_password: null,
@@ -90,6 +90,9 @@ export const usePropertyStore = create<PropertyState>((set, get) => ({
         sort_order: get().properties.length,
         rental_day_limit: property.rental_day_limit ?? 90,
         rental_day_limit_type: property.rental_day_limit_type || 'sameie',
+        timezone: property.timezone ?? 'Europe/Oslo',
+        block_days_before_booking: property.block_days_before_booking ?? 0,
+        block_days_after_booking: property.block_days_after_booking ?? 0,
         created_at: new Date().toISOString(),
         updated_at: new Date().toISOString(),
       }

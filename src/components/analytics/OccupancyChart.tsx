@@ -38,9 +38,9 @@ export function OccupancyChart({ data }: OccupancyChartProps) {
             margin={{ top: 4, right: 48, bottom: 4, left: 4 }}
           >
             <defs>
-              <linearGradient id="auroraGradient" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#8B5CF6" />
-                <stop offset="100%" stopColor="#D946EF" />
+              <linearGradient id="occupancyBarFill" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#0A0A0A" />
+                <stop offset="100%" stopColor="#404040" />
               </linearGradient>
             </defs>
             <CartesianGrid horizontal={false} strokeDasharray="3 3" stroke="#E4E4E7" />
@@ -62,7 +62,7 @@ export function OccupancyChart({ data }: OccupancyChartProps) {
             />
             <Bar
               dataKey="occupancy"
-              fill="url(#auroraGradient)"
+              fill="url(#occupancyBarFill)"
               radius={[0, 6, 6, 0]}
               barSize={20}
             >

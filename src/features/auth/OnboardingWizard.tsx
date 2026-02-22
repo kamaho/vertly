@@ -123,7 +123,7 @@ export function OnboardingWizard() {
               key={s}
               className={cn(
                 'h-1.5 rounded-full transition-all duration-300',
-                s === step ? 'w-8 aurora-gradient' : s < step ? 'w-4 bg-violet-200' : 'w-4 bg-gray-200'
+                s === step ? 'w-8 bg-primary' : s < step ? 'w-4 bg-gray-400' : 'w-4 bg-gray-200'
               )}
             />
           ))}
@@ -161,7 +161,7 @@ export function OnboardingWizard() {
             <Button
               onClick={handleStep1}
               disabled={!fullName.trim() || isLoading}
-              className="w-full aurora-gradient text-white shadow-aurora press-scale"
+              className="w-full app-btn-primary press-scale"
             >
               {t('common.next')}
               <ArrowRight className="ml-2 h-4 w-4" />
@@ -200,7 +200,7 @@ export function OnboardingWizard() {
                       className={cn(
                         'rounded-xl border px-3 py-2.5 text-sm transition-all',
                         propertyType === pt.value
-                          ? 'border-violet-500 bg-violet-50 text-violet-700'
+                          ? 'border-primary bg-gray-100 text-foreground'
                           : 'border-gray-200 bg-white text-gray-600'
                       )}
                     >
@@ -228,7 +228,7 @@ export function OnboardingWizard() {
                       className={cn(
                         'rounded-xl border px-3 py-2.5 text-xs transition-all',
                         limitType === lt.value
-                          ? 'border-violet-500 bg-violet-50 text-violet-700'
+                          ? 'border-primary bg-gray-100 text-foreground'
                           : 'border-gray-200 bg-white text-gray-600'
                       )}
                     >
@@ -250,7 +250,7 @@ export function OnboardingWizard() {
               <Button
                 onClick={handleStep2}
                 disabled={!propertyName.trim()}
-                className="flex-1 aurora-gradient text-white shadow-aurora press-scale"
+                className="flex-1 app-btn-primary press-scale"
               >
                 {t('common.next')}
                 <ArrowRight className="ml-2 h-4 w-4" />
@@ -309,7 +309,7 @@ export function OnboardingWizard() {
               <Button
                 onClick={handleFinish}
                 disabled={isLoading}
-                className="w-full aurora-gradient text-white shadow-aurora press-scale"
+                className="w-full app-btn-primary press-scale"
               >
                 <Check className="mr-2 h-4 w-4" />
                 {t('common.done')}

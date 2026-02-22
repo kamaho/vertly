@@ -55,8 +55,10 @@
     "continue": "Continue",
     "termsNotice": "By signing up you agree to our terms and privacy policy.",
     "howManyUnits": "How many units do you rent out?",
-    "howManyUnitsSub": "This determines which plan suits you. You can change later.",
+    "howManyUnitsSub": "Optional — you can change later. Set up payment when you're ready.",
     "units": "units",
+    "unitsOptional": "Optional — you can skip",
+    "paymentLater": "You can set up payment later.",
     "popular": "Popular",
     "decideLayer": "Not sure? Decide later →",
     "tierStarter": "Starter",
@@ -69,7 +71,7 @@
     "contactUs": "Contact us",
     "customPricing": "Custom",
     "featureCalendar": "Calendar",
-    "featureIcal": "iCal sync",
+    "featureIcal": "Calendar sync",
     "featureAnalytics": "Analytics",
     "featureEverythingStarter": "Everything in Starter",
     "featurePriority": "Priority support",
@@ -85,9 +87,14 @@
     "yourPlan": "Your plan",
     "nextSteps": "Next steps",
     "nextStep1": "Add your first property",
-    "nextStep2": "Connect Airbnb or Booking.com",
+    "nextStep2": "Sync with your Airbnb, Booking.com calendar",
     "nextStep3": "See all bookings in the calendar",
     "goToDashboard": "Go to dashboard"
+  },
+  "tutorial": {
+    "addPropertyHint": "Go here to add your first property",
+    "addPropertyButtonHint": "Click here to add a property",
+    "calendarHint": "Go to the calendar to view and manage bookings"
   },
   "onboarding": {
     "step1Title": "What's your name?",
@@ -95,7 +102,7 @@
     "step2Title": "Add your first property",
     "step2Subtitle": "Start with one — you can add more later",
     "step3Title": "Connect Airbnb / Booking",
-    "step3Subtitle": "Paste the iCal link to sync bookings",
+    "step3Subtitle": "Paste the calendar link to sync bookings",
     "companyOptional": "Company name (optional)",
     "skipForNow": "Skip for now"
   },
@@ -165,7 +172,16 @@
     "fritidsbolig": "Holiday home (no limit)",
     "custom": "Custom",
     "active": "Active",
-    "inactive": "Inactive"
+    "inactive": "Inactive",
+    "timezone": "Timezone",
+    "blockDaysBefore": "Block days before booking",
+    "blockDaysAfter": "Block days after booking",
+    "uploadImages": "Upload images",
+    "dragDropImages": "Drag images here or click to choose",
+    "connectCalendar": "Connect calendar (iCal)",
+    "connectCalendarHint": "Paste the calendar URL from Airbnb, Booking.com or another service to sync bookings.",
+    "addIcalLink": "Calendar from Airbnb/Booking.com (optional)",
+    "icalLinkPlaceholder": "Paste calendar URL from the service"
   },
   "channels": {
     "airbnb": "Airbnb",
@@ -173,7 +189,7 @@
     "vrbo": "VRBO",
     "manual": "Manual",
     "other": "Other",
-    "icalUrl": "iCal URL",
+    "icalUrl": "Calendar URL",
     "icalPlaceholder": "https://www.airbnb.com/calendar/ical/...",
     "source": "Source",
     "lastSynced": "Last synced",
@@ -199,6 +215,7 @@
     "completed": "Completed",
     "blocked": "Blocked",
     "manual": "Manual booking",
+    "numGuests": "Number of guests",
     "selectProperty": "Select property",
     "dates": "Dates"
   },
@@ -239,6 +256,8 @@
     "profile": "Profile",
     "about": "About Vertly",
     "version": "Version",
-    "installApp": "Add to home screen"
+    "installApp": "Add to home screen",
+    "showTutorialAgain": "Show tutorial again",
+    "showCalendarTutorialAgain": "Show calendar tutorial again"
   }
 }
