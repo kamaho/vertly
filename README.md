@@ -38,6 +38,13 @@ npm run dev
 | `npm run build` | Bygg for produksjon       |
 | `npm run preview` | Forhåndsvis produksjonsbygg |
 
+## Git og konto
+
+Dette repoet er knyttet til **kamaho** (personlig konto). Ikke bruk jobbkontoen (karlmartinholst) her.
+
+- Lokal git i prosjektet er satt til `user.name=kamaho` og `user.email=kamaho@users.noreply.github.com`.
+- Push/pull: logg inn som **kamaho** når Git ber om det, eller bruk SSH-nøkkel knyttet til kamaho.
+
 ## Lisens
 
 Privat / proprietær.

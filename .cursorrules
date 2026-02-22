@@ -1,0 +1,6 @@
+# Vertly — prosjektregler
+
+## Konto og Git
+- Bruk alltid **kamaho** (personlig GitHub) for dette prosjektet.
+- Ikke bruk eller referer til jobbkontoen (karlmartinholst) i kode, commits, secrets eller konfigurasjon.
+- Git-commits i dette repoet skal ha author kamaho (lokal git config er satt deretter).
